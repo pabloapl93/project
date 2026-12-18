@@ -1,0 +1,2 @@
+modelo_final,hiperparametros,escalado,accuracy_cv,accuracy_cv_sd,f1_cv,precision_cv,recall_cv,roc_auc_cv,archivo_modelo,predicciones_cv,uso_de_val_split
+HistGradientBoosting,"{'l2_regularization': 1.8275, 'learning_rate': 0.1356, 'max_depth': 5, 'max_iter': 400, 'max_leaf_nodes': 8, 'min_samples_leaf': 80}",No (modelo de árboles),0.811,0.003,0.8113,0.8162,0.8064,0.8975,results/models/p3_modelo_final.joblib,results/tables/p3_predicciones_cv.csv,Ninguno: reservado para la evaluacion final (Persona 4)
