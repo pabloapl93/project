@@ -1,0 +1,5 @@
+modelo,accuracy_cv_base,accuracy_cv_optimizado,accuracy_sd,accuracy_train,brecha_base,brecha_optimizado,hiperparametros,mejora
+HistGradientBoosting,0.8056,0.811,0.003,0.8718,0.0921,0.0608,"{'l2_regularization': 1.8275, 'learning_rate': 0.1356, 'max_depth': 5, 'max_iter': 400, 'max_leaf_nodes': 8, 'min_samples_leaf': 80}",0.0055
+Gradient boosting,0.8062,0.8053,0.0067,0.8454,0.0208,0.0402,"{'learning_rate': 0.0305, 'max_depth': 4, 'max_features': 0.8, 'min_samples_leaf': 10, 'n_estimators': 300, 'subsample': 0.6}",-0.0009
+Random forest,0.7993,0.803,0.0053,0.9187,0.2004,0.1157,"{'n_estimators': 200, 'min_samples_leaf': 3, 'max_features': 0.3, 'max_depth': None}",0.0037
+SVM (RBF),0.8005,0.8027,0.0056,0.8148,0.0184,0.0121,"{'C': 8.7319, 'gamma': 0.0304}",0.0022
