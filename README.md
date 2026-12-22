@@ -3,22 +3,20 @@
 **Actividad:** ML Challenge en equipo (VAL_PGIA02_UA2_AA01) · **Máster en Inteligencia Artificial**  
 **Challenge:** [Spaceship Titanic (Kaggle)](https://www.kaggle.com/competitions/spaceship-titanic)
 
-Repositorio autocontenido con el trabajo del equipo: **Persona 1** (Fases **a y b**, README y estructura), **Persona 2** (Fase **c**, preprocesamiento), **Santiago Laverde** (Persona 3, Fases **d y e**, modelos e hiperparámetros) y **Persona 4** (Fases **f y g**, evaluación y conclusiones). Incluye datos, notebooks, documentación, resultados, el modelo final entrenado y dependencias para ejecutarlo directamente.
+Repositorio autocontenido con el trabajo del equipo: **Pablo Paez** (Fases **a y b**, README y estructura), **Yhania Lee** (Fase **c**, preprocesamiento), **Santiago Laverde** (Fases **d y e**, modelos e hiperparámetros) y **Angélica Grajales** (Fases **f y g**, evaluación y conclusiones). Incluye datos, notebooks, documentación, resultados, el modelo final entrenado, el extra de Kaggle y dependencias para ejecutarlo directamente. **Informe técnico final:** `docs/Informe_ML_Challenge_Spaceship_Titanic_LaTeX.pdf` (10 páginas, sin código y con el enlace público al repositorio).
 
 ## 1. Reparto del equipo
 
-| Persona | Responsabilidad | Estado |
+| Integrante | Responsabilidad | Estado |
 |---|---|---|
-| 1 Pablo Paez| Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
-| 2 Yhania Lee| Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
-| 3 Santiago Laverde | Fases **d y e**: modelos, comparativa e hiperparámetros | **Completada** |
-| 4 Angélica Grajales | Fases **f y g**: evaluación, errores, gráficos y conclusiones | **Completada** |
-
-> Completar los nombres reales del resto del equipo en este README y en la sección de reparto de tareas del informe.
+| Pablo Paez | Fases **a y b**: definición del problema y EDA · README, estructura e integración del informe | **Completada** |
+| Yhania Lee | Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
+| Santiago Laverde | Fases **d y e**: modelos, comparativa e hiperparámetros | **Completada** |
+| Angélica Grajales | Fases **f y g**: evaluación, errores, gráficos y conclusiones | **Completada** |
 
 ## 2. Datos y problema
 
-- **Datos:** `train.csv` (8.693 × 14) es el único archivo usado. `test.csv` queda reservado para un envío posterior al challenge, tras el entrenamiento.
+- **Datos:** `train.csv` (8.693 × 14) es el único archivo usado para entrenar y evaluar. `test.csv` (4.277 × 13) se usa únicamente en el extra opcional de Kaggle (§10), tras entrenar y evaluar el modelo.
 - **Target:** `Transported` — 4.378 `True` (50,36 %) y 4.315 `False` (49,64 %).
 - **Problema:** clasificación binaria supervisada.
 - **Métrica principal:** *accuracy*; complementarias: matriz de confusión, *precision*, *recall*, *F1* y *ROC-AUC*.
@@ -35,7 +33,8 @@ project/
 │   └── processed/                    # train_split.csv y val_split.csv (Fase c, sin transformar)
 ├── docs/
 │   ├── fase_a_definicion.md          # Fase a: definición del problema
-│   ├── Informe_Tecnico_Parte_Persona1.docx/.pdf # Informe técnico: Fases a y b (Persona 1)
+│   ├── Informe_ML_Challenge_Spaceship_Titanic_LaTeX.pdf # INFORME TÉCNICO FINAL (10 páginas)
+│   ├── Informe_Tecnico_Parte_Persona1.docx/.pdf # Borrador: Fases a y b (Pablo Paez)
 │   └── Informe_Kaggle_Resultados.docx/.pdf      # Anexo: extra Kaggle y score público
 ├── src/
 │   ├── preprocessing.py              # Fase c: pipeline reutilizable
@@ -70,8 +69,10 @@ project/
 | `13_optimizacion_hiperparametros.png` | Fase e: acierto antes y después de optimizar los cuatro finalistas. |
 | `14_curva_aprendizaje.png` | Fase e: curva de aprendizaje del modelo final. |
 | `15_…` a `18_…` | Fases f y g: evaluación en validación, calibración, errores por segmento e importancia de variables. |
+| `19_kaggle_comparativa_scores.png` | Extra Kaggle: rendimiento interno frente al score público (0,80149). |
+| `20_kaggle_predicciones_test.png` | Extra Kaggle: diagnóstico de las predicciones sobre `test.csv`. |
 
-**Tablas** (`results/tables/`): `resumen_columnas.csv`, `target_distribucion.csv`, `nulos_por_columna.csv`, `nulos_categoricas_vs_target.csv`, `numericas_resumen.csv`, `cardinalidad_variables.csv`, `tasa_target_categoricas.csv`, `numericas_por_target.csv`, `correlaciones_spearman_target.csv`, `pearson_vs_spearman_gastos.csv` y `handoff_fase_c.csv` (Fases a y b); `p2_*` (Fase c); `p3_*` (Fases d y e: `p3_comparativa_base`, `p3_optimizacion`, `p3_predicciones_cv` y `p3_handoff_fase_f`); `p4_*` (Fases f y g).
+**Tablas** (`results/tables/`): `resumen_columnas.csv`, `target_distribucion.csv`, `nulos_por_columna.csv`, `nulos_categoricas_vs_target.csv`, `numericas_resumen.csv`, `cardinalidad_variables.csv`, `tasa_target_categoricas.csv`, `numericas_por_target.csv`, `correlaciones_spearman_target.csv`, `pearson_vs_spearman_gastos.csv` y `handoff_fase_c.csv` (Fases a y b); `p2_*` (Fase c); `p3_*` (Fases d y e: `p3_comparativa_base`, `p3_optimizacion`, `p3_predicciones_cv` y `p3_handoff_fase_f`); `p4_*` (Fases f y g); `p5_*` (extra Kaggle: `p5_predicciones_test`, `p5_resumen_predicciones_test`, `p5_predicciones_por_segmento` y `p5_kaggle_resultados`).
 
 ## 4. Cómo reproducir
 
@@ -89,6 +90,7 @@ project/
 4. Para las Fases d y e, ejecutar `notebooks/03_modelos_optimizacion.ipynb` (tarda unos 5 a 10 minutos en un equipo de 2 núcleos, por las búsquedas de hiperparámetros). Regenera las tablas `p3_*`, las figuras 12 a 14 y el modelo `results/models/p3_modelo_final.joblib`.
 5. Para las Fases f y g, ejecutar `notebooks/04_evaluacion_conclusiones.ipynb` (menos de un minuto). **Carga el modelo guardado por el notebook 03**, así que 03 debe ejecutarse antes si se quiere regenerar todo. Regenera las tablas `p4_*` y las figuras 15 a 18.
 6. Orden completo: `01 → 02 → 03 → 04`. Los notebooks fijan `SEED = 42`, localizan los datos en `data/raw/` (funciona ejecutando desde la raíz o desde `notebooks/`) y regeneran figuras y tablas en `results/`.
+7. Extra de Kaggle (ya realizado): `python src/predecir_test.py` genera `results/submissions/submission.csv` con el modelo guardado en `results/models/p3_modelo_final.joblib`; `python src/analisis_kaggle.py` regenera las figuras 19–20 y las tablas `p5_*`.
 
 ## 5. Resultados clave del EDA
 
@@ -112,7 +114,7 @@ Detalle en `docs/fase_a_definicion.md` y `results/tables/handoff_fase_c.csv`.
 - **Mejora opcional:** explorar PCA/clustering sobre los gastos como extra no supervisado.
 - **Categóricas:** one-hot porque son variables nominales de baja cardinalidad (2–8 valores); así cada categoría tiene su propio efecto sin inventar un orden ni distancias con IDs numéricos. `CabinNum` se trata como numérica y las categorías raras (`Deck = T`) pueden agruparse.
 
-## 7. Fase c · Preprocesamiento (Persona 2)
+## 7. Fase c · Preprocesamiento (Yhania Lee)
 
 **Código:** `src/preprocessing.py` · **Notebook:** `notebooks/02_preprocesamiento.ipynb`.
 
@@ -121,7 +123,7 @@ Detalle en `docs/fase_a_definicion.md` y `results/tables/handoff_fase_c.csv`.
 - **Pipeline** (`construir_preprocesador(escalar)`): `Cabin` → `Deck`/`CabinNum`/`Side` (`Deck = T` → `Otro`); categóricas con nulos a `Unknown` + *one-hot*; `Age` y `CabinNum` con mediana; gastos con mediana + `log1p` (asimetría ~6–8 → ~1,1–1,3); `RobustScaler` opcional. Salida: **33 columnas, 0 nulos**.
 - **Anti-*leakage*:** todo dentro de un `Pipeline`; las medianas y categorías se aprenden solo con el conjunto de entrenamiento (verificado en el notebook).
 - **Comprobación (CV estratificada de 5 *folds*, solo train):** Dummy 0,504 · regresión logística 0,777 ± 0,007 · *random forest* 0,799 ± 0,008 de *accuracy*. Son referencias para la Fase d, no resultados finales.
-- **Traspaso a la Persona 3:** `results/tables/p2_handoff_fase_d.csv`.
+- **Traspaso a Santiago Laverde:** `results/tables/p2_handoff_fase_d.csv`.
 
 ```python
 from src.preprocessing import cargar_y_dividir, construir_preprocesador
@@ -129,7 +131,7 @@ X_train, X_val, y_train, y_val = cargar_y_dividir()
 pre = construir_preprocesador(escalar=True)   # True: lineales/SVM/KNN · False: árboles/boosting
 ```
 
-## 8. Fases d y e · Modelos e hiperparámetros (Persona 3)
+## 8. Fases d y e · Modelos e hiperparámetros (Santiago Laverde)
 
 **Notebook:** `notebooks/03_modelos_optimizacion.ipynb` · **Traspaso:** `results/tables/p3_handoff_fase_f.csv`.
 
@@ -142,7 +144,7 @@ import joblib
 modelo = joblib.load("results/models/p3_modelo_final.joblib")   # recibe las columnas originales
 ```
 
-## 9. Fases f y g · Evaluación y conclusiones (Persona 4)
+## 9. Fases f y g · Evaluación y conclusiones (Angélica Grajales)
 
 **Notebook:** `notebooks/04_evaluacion_conclusiones.ipynb` · **Tablas:** `results/tables/p4_*.csv`.
 
@@ -151,12 +153,21 @@ modelo = joblib.load("results/models/p3_modelo_final.joblib")   # recibe las col
 - **Variables:** `CryoSleep` es la más importante, seguida de los gastos y la cabina.
 - **Conclusiones, limitaciones y mejoras:** ver la sección 4 del notebook.
 
-## 10. Siguientes pasos y extras
+## 10. Extra Kaggle · resultado
+
+**Scripts:** `src/predecir_test.py` y `src/analisis_kaggle.py` · **Submission:** `results/submissions/submission.csv` · **Informe:** `docs/Informe_Kaggle_Resultados.docx/.pdf`.
+
+- La submission (4.277 filas: **2.167 `True` / 50,67 %** y **2.110 `False` / 49,33 %**) fue aceptada por Kaggle (estado **Complete**) con **score público 0,80149** de accuracy.
+- El score queda dentro del IC 95 % de la validación final (0,8171; 0,798–0,833) y a 1,56 puntos de ella, coherente también con la validación cruzada (0,811 ± 0,003).
+- Se usó el pipeline entrenado solo con `train_split` (`results/models/p3_modelo_final.joblib`), sin reentrenar y sin usar `test.csv` ni el leaderboard para ajustar nada. Probabilidades en `results/tables/p5_predicciones_test.csv`.
+- Detalle del análisis y del envío en `docs/Informe_Kaggle_Resultados.pdf`; resumen integrado en el informe final (§5.4 y Conclusiones).
+
+## 11. Siguientes pasos y mejoras opcionales
 
 1. **Variables de grupo** a partir de `PassengerId` (tamaño del grupo, viaja solo) y gasto total, que aportan información nueva.
 2. **Combinar aprendizaje supervisado y no supervisado** (clustering sobre los gastos como variable extra) y apilar modelos.
-3. **Extra de Kaggle (opcional):** reentrenar con `train` completo y enviar predicciones de `test.csv`.
-4. **Equipo:** completar los nombres, revisar la decisión sobre los datos de Kaggle en el repositorio público y entregar el informe en PDF (8–12 páginas, sin código).
+3. **Refinar el pipeline** (gasto total, marca de gasto cero, imputación por reglas) y **reentrenar con `train + val`** (8.693 filas) para lanzar una submission candidata, comparando el score público sin iterar en exceso sobre él.
+4. **Estado de la entrega:** informe técnico final (`docs/Informe_ML_Challenge_Spaceship_Titanic_LaTeX.pdf`, 10 páginas, 7 apartados, sin código y con enlace al repositorio) e informe del extra de Kaggle disponibles en `docs/`; repositorio público actualizado con todos los artefactos.
 
 ---
 
