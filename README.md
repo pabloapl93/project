@@ -122,7 +122,7 @@ X_train, X_val, y_train, y_val = cargar_y_dividir()
 pre = construir_preprocesador(escalar=True)   # True: lineales/SVM/KNN · False: árboles/boosting
 ```
 
-## 8. Fases d y e · Modelos e hiperparámetros (Santiago Laverde, Persona 3)
+## 8. Fases d y e · Modelos e hiperparámetros (Persona 3)
 
 **Notebook:** `notebooks/03_modelos_optimizacion.ipynb` · **Traspaso:** `results/tables/p3_handoff_fase_f.csv`.
 
