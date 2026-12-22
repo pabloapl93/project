@@ -34,7 +34,6 @@ project/
 ├── docs/
 │   ├── fase_a_definicion.md          # Fase a: definición del problema
 │   ├── Informe_ML_Challenge_Spaceship_Titanic_LaTeX.pdf # INFORME TÉCNICO FINAL (10 páginas)
-│   ├── Informe_Tecnico_Parte_Persona1.docx/.pdf # Borrador: Fases a y b (Pablo Paez)
 │   └── Informe_Kaggle_Resultados.docx/.pdf      # Anexo: extra Kaggle y score público
 ├── src/
 │   ├── preprocessing.py              # Fase c: pipeline reutilizable
