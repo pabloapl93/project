@@ -1,4 +1,4 @@
-# ML Challenge — Spaceship Titanic · Fases a a g
+# ML Challenge — Spaceship Titanic · Fases a–g + extra Kaggle
 
 **Actividad:** ML Challenge en equipo (VAL_PGIA02_UA2_AA01) · **Máster en Inteligencia Artificial**  
 **Challenge:** [Spaceship Titanic (Kaggle)](https://www.kaggle.com/competitions/spaceship-titanic)
@@ -9,7 +9,7 @@ Repositorio autocontenido con el trabajo del equipo: **Persona 1** (Fases **a y 
 
 | Persona | Responsabilidad | Estado |
 |---|---|---|
-| 1 Pablo | Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
+| 1 Pablo Paez| Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
 | 2 Yhania Lee| Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
 | 3 Santiago Laverde | Fases **d y e**: modelos, comparativa e hiperparámetros | **Completada** |
 | 4 Angélica Grajales | Fases **f y g**: evaluación, errores, gráficos y conclusiones | **Completada** |
@@ -32,21 +32,25 @@ project/
 ├── requirements.txt                  # dependencias para reproducir
 ├── data/
 │   ├── raw/                          # train.csv, test.csv, sample_submission.csv
-│   ├── processed/                    # train_split.csv y val_split.csv (Fase c, sin transformar)
-│   └── README.md
+│   └── processed/                    # train_split.csv y val_split.csv (Fase c, sin transformar)
 ├── docs/
-│   └── fase_a_definicion.md          # Fase a: definición del problema
+│   ├── fase_a_definicion.md          # Fase a: definición del problema
+│   ├── Informe_Tecnico_Parte_Persona1.docx/.pdf # Informe técnico: Fases a y b (Persona 1)
+│   └── Informe_Kaggle_Resultados.docx/.pdf      # Anexo: extra Kaggle y score público
 ├── src/
-│   └── preprocessing.py              # Fase c: pipeline reutilizable (lo importa la Persona 3)
+│   ├── preprocessing.py              # Fase c: pipeline reutilizable
+│   ├── predecir_test.py              # Extra Kaggle: predicción de test.csv → submission.csv
+│   └── analisis_kaggle.py            # Extra Kaggle: figuras 19–20 y tablas p5_*
 ├── notebooks/
 │   ├── 01_problema_y_eda.ipynb       # Fases a y b: notebook ejecutado (47 celdas)
 │   ├── 02_preprocesamiento.ipynb     # Fase c: limpieza, pipeline y verificaciones
 │   ├── 03_modelos_optimizacion.ipynb # Fases d y e: comparativa de modelos, hiperparámetros, modelo final
 │   └── 04_evaluacion_conclusiones.ipynb  # Fases f y g: evaluación en validación, errores, conclusiones
 └── results/
-    ├── figures/                      # 01–07 (Fase b), 08–11 (Fase c), 12–14 (Fases d y e), 15–18 (Fases f y g)
+    ├── figures/                      # 20 figuras (01–07 EDA, 08–11 preprocesamiento, 12–18 modelado/evaluación, 19–20 Kaggle)
     ├── models/                       # p3_modelo_final.joblib (Pipeline completo entrenado)
-    └── tables/                       # tablas de las Fases b, c (p2_*), d y e (p3_*), f y g (p4_*)
+    ├── tables/                       # tablas de EDA, p2_*, p3_*, p4_* y p5_* (Kaggle)
+    └── submissions/                  # submission.csv enviada a Kaggle
 ```
 
 **Figuras**
@@ -76,6 +80,9 @@ project/
 
    ```powershell
    jupyter nbconvert --to notebook --execute --inplace notebooks/01_problema_y_eda.ipynb
+   jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocesamiento.ipynb
+   jupyter nbconvert --to notebook --execute --inplace notebooks/03_modelos_optimizacion.ipynb
+   jupyter nbconvert --to notebook --execute --inplace notebooks/04_evaluacion_conclusiones.ipynb
    ```
 
 3. Para la Fase c, ejecutar también `notebooks/02_preprocesamiento.ipynb` (regenera `data/processed/`, tablas `p2_*` y figuras `08–11`; tarda ~10 s).

@@ -1,0 +1,28 @@
+variable,grupo,filas,tasa_predicha_transported
+CryoSleep,False,2640,0.2746
+CryoSleep,Sin dato,93,0.3441
+CryoSleep,True,1544,0.9132
+HomePlanet,Earth,2263,0.4428
+HomePlanet,Europa,1002,0.6647
+HomePlanet,Mars,925,0.4951
+HomePlanet,Sin dato,87,0.4713
+Destination,55 Cancri e,841,0.6266
+Destination,PSO J318.5-22,388,0.6186
+Destination,Sin dato,92,0.5543
+Destination,TRAPPIST-1e,2956,0.4564
+VIP,False,4110,0.5109
+VIP,Sin dato,93,0.4731
+VIP,True,74,0.3108
+Deck,A,98,0.4898
+Deck,B,362,0.6934
+Deck,C,355,0.6901
+Deck,D,242,0.5083
+Deck,E,447,0.2998
+Deck,F,1445,0.3972
+Deck,G,1222,0.6047
+Deck,Sin dato,100,0.51
+Deck,T,6,0.3333
+tramo_gasto,0,1804,0.8764
+tramo_gasto,"(0, 100]",14,0.3571
+tramo_gasto,"(100, 1000]",1014,0.2209
+tramo_gasto,> 1000,1445,0.2471

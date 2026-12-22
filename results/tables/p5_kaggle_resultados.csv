@@ -1,0 +1,2 @@
+archivo,fecha_envio,estado,metrica,score_publico,modelo,entrenamiento
+results/submissions/submission.csv,2026-12-22,Complete,accuracy (public leaderboard),0.80149,HistGradientBoosting optimizado,train_split (6954 filas); sin reentrenar

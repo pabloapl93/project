@@ -1,0 +1,11 @@
+metrica,valor
+filas_test,4277.0
+pred_true,2167.0
+pred_true_pct,0.5067
+pred_false,2110.0
+pred_false_pct,0.4933
+proba_media,0.5041
+n_confianza_mayor_80,1986.0
+pct_confianza_mayor_80,0.4643
+nulos_test_celdas,1117.0
+columnas_test_con_nulos,12.0
