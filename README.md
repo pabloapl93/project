@@ -1,9 +1,9 @@
-# ML Challenge — Spaceship Titanic · Fases a, b y c
+# ML Challenge — Spaceship Titanic · Fases a–g + extra Kaggle
 
 **Actividad:** ML Challenge en equipo (VAL_PGIA02_UA2_AA01) · **Máster en Inteligencia Artificial**  
 **Challenge:** [Spaceship Titanic (Kaggle)](https://www.kaggle.com/competitions/spaceship-titanic)
 
-Carpeta **`Proyecto/` autocontenida** con las entregas de la **Persona 1** (Fases **a y b**, README y estructura) y la **Persona 2** (Fase **c**, preprocesamiento). Incluye datos, notebook, documentación, resultados y dependencias para compartirla y ejecutarla directamente.
+Carpeta **`Proyecto/` autocontenida** con las entregas de las **Personas 1–4** (Fases **a–g**, README, estructura, preprocesamiento, modelado, evaluación y conclusiones) y el **extra de Kaggle** (predicción de `test.csv` con el modelo final). Incluye datos, notebooks, documentación, resultados y dependencias para compartirla y ejecutarla directamente.
 
 ## 1. Reparto del equipo
 
@@ -11,8 +11,8 @@ Carpeta **`Proyecto/` autocontenida** con las entregas de la **Persona 1** (Fase
 |---|---|---|
 | 1 | Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
 | 2 | Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
-| 3 | Fases **d y e**: modelos, comparativa e hiperparámetros | Pendiente |
-| 4 | Fases **f y g**: evaluación, errores, gráficos y conclusiones | Pendiente |
+| 3 | Fases **d y e**: modelos, comparativa e hiperparámetros | **Completada** |
+| 4 | Fases **f y g**: evaluación, errores, gráficos y conclusiones · extra Kaggle | **Completada** |
 
 > Completar los nombres reales del equipo en el README final y en la sección 7 del informe.
 
@@ -32,18 +32,25 @@ Proyecto/
 ├── requirements.txt                  # dependencias para reproducir
 ├── data/
 │   ├── raw/                          # train.csv, test.csv, sample_submission.csv
-│   ├── processed/                    # train_split.csv y val_split.csv (Fase c, sin transformar)
-│   └── README.md
+│   └── processed/                    # train_split.csv y val_split.csv (Fase c, sin transformar)
 ├── docs/
-│   └── fase_a_definicion.md          # Fase a: definición del problema
+│   ├── fase_a_definicion.md          # Fase a: definición del problema
+│   ├── Informe_Tecnico_Parte_Persona1.docx/.pdf # Informe técnico: Fases a y b (Persona 1)
+│   └── Informe_Kaggle_Resultados.docx/.pdf      # Anexo: extra Kaggle y score público
 ├── src/
-│   └── preprocessing.py              # Fase c: pipeline reutilizable (lo importa la Persona 3)
+│   ├── preprocessing.py              # Fase c: pipeline reutilizable
+│   ├── predecir_test.py              # Extra Kaggle: predicción de test.csv → submission.csv
+│   └── analisis_kaggle.py            # Extra Kaggle: figuras 19–20 y tablas p5_*
 ├── notebooks/
-│   ├── 01_problema_y_eda.ipynb       # Fases a y b: notebook ejecutado (47 celdas)
-│   └── 02_preprocesamiento.ipynb     # Fase c: limpieza, pipeline y verificaciones
+│   ├── 01_problema_y_eda.ipynb       # Fases a y b: definición, EDA y decisiones
+│   ├── 02_preprocesamiento.ipynb     # Fase c: limpieza, pipeline y verificaciones
+│   ├── 03_modelos_optimizacion.ipynb # Fases d y e: comparativa de modelos e hiperparámetros
+│   └── 04_evaluacion_conclusiones.ipynb # Fases f y g: evaluación, errores y conclusiones
 └── results/
-    ├── figures/                      # 7 figuras (Fase b) + 4 figuras 08–11 (Fase c)
-    └── tables/                       # 11 tablas (Fase b) + 6 tablas p2_* (Fase c)
+    ├── figures/                      # 20 figuras (01–07 EDA, 08–11 preprocesamiento, 12–18 modelado/evaluación, 19–20 Kaggle)
+    ├── tables/                       # tablas de EDA, p2_*, p3_*, p4_* y p5_* (Kaggle)
+    ├── models/                       # p3_modelo_final.joblib (Pipeline completo entrenado)
+    └── submissions/                  # submission.csv enviada a Kaggle
 ```
 
 **Figuras**
@@ -63,14 +70,18 @@ Proyecto/
 ## 4. Cómo reproducir
 
 1. Instalar dependencias desde `Proyecto/`: `pip install -r requirements.txt` (pandas, numpy, matplotlib, scikit-learn, jupyterlab).
-2. Abrir `notebooks/01_problema_y_eda.ipynb` y ejecutar todas las celdas, o desde `Proyecto/`:
+2. Ejecutar los notebooks **en orden** desde `Proyecto/` (regeneran `data/processed/`, figuras, tablas y el modelo):
 
    ```powershell
    jupyter nbconvert --to notebook --execute --inplace notebooks/01_problema_y_eda.ipynb
+   jupyter nbconvert --to notebook --execute --inplace notebooks/02_preprocesamiento.ipynb
+   jupyter nbconvert --to notebook --execute --inplace notebooks/03_modelos_optimizacion.ipynb
+   jupyter nbconvert --to notebook --execute --inplace notebooks/04_evaluacion_conclusiones.ipynb
    ```
 
-3. Para la Fase c, ejecutar también `notebooks/02_preprocesamiento.ipynb` (regenera `data/processed/`, tablas `p2_*` y figuras `08–11`; tarda ~10 s).
-4. Los notebooks fijan `SEED = 42`, localiza `train.csv` en `data/raw/` dentro de `Proyecto/` (funciona ejecutando desde `Proyecto/` o desde `Proyecto/notebooks/`) y regenera figuras y tablas en `results/`.
+   Tiempos aproximados: `01` y `02` unos segundos; `03` ~6–8 min (búsqueda de hiperparámetros con CV); `04` ~1 min.
+3. Para el **extra de Kaggle**, tras el paso anterior: `python src/predecir_test.py` (genera `results/submissions/submission.csv` a partir del modelo guardado).
+4. Los notebooks fijan `SEED = 42`, localizan `train.csv` en `data/raw/` dentro de `Proyecto/` (funcionan ejecutando desde `Proyecto/` o desde `Proyecto/notebooks/`) y regeneran figuras y tablas en `results/`.
 
 ## 5. Resultados clave del EDA
 
@@ -111,12 +122,39 @@ X_train, X_val, y_train, y_val = cargar_y_dividir()
 pre = construir_preprocesador(escalar=True)   # True: lineales/SVM/KNN · False: árboles/boosting
 ```
 
-## 8. Siguientes pasos
+## 8. Modelado, evaluación y conclusiones (Fases d–g)
 
-1. ~~**Persona 2:** pipeline de la Fase c~~ (completada).
-2. **Persona 3:** comparar modelos lineales regularizados con árboles/boosting y ajustar hiperparámetros con CV estratificada.
-3. **Persona 4:** evaluar con *accuracy* + matriz de confusión/F1/ROC-AUC y revisar los errores del modelo (niños, nulos imputados, etc.).
-4. **Equipo:** continuar el trabajo dentro de esta carpeta `Proyecto/`, completar nombres y redactar el informe en PDF (8–12 páginas, sin código).
+**Código:** `notebooks/03_modelos_optimizacion.ipynb` y `notebooks/04_evaluacion_conclusiones.ipynb` · **Modelo:** `results/models/p3_modelo_final.joblib`.
+
+- **Comparativa (Fase d):** 9 modelos con CV estratificada de 5 *folds* sobre `train_split` (6.954 filas). Finalistas: HistGradientBoosting, GradientBoosting, Random forest y SVM RBF. `val_split` no se usa para elegir.
+- **Optimización (Fase e):** `RandomizedSearchCV` (20 combinaciones × 4 modelos). Ganador: **HistGradientBoosting** optimizado (`learning_rate=0.1356`, `max_iter=400`, `max_leaf_nodes=8`, `max_depth=5`, `min_samples_leaf=80`, `l2_regularization=1.8275`): accuracy CV **0,811 ± 0,003**; brecha train-CV 0,061; curva de aprendizaje y predicciones *out-of-fold* en `results/tables/p3_*`.
+- **Evaluación (Fase f):** evaluación única sobre `val_split` (1.739 filas): accuracy **0,8171** (IC 95 % bootstrap 0,798–0,833), precision 0,8170, recall 0,8208, F1 0,8189, ROC-AUC **0,9083**, Brier 0,121. Matriz de confusión, ROC, precisión-recall, calibración, errores por segmento, errores de alta confianza e importancia por permutación en figuras `15–18` y tablas `p4_*`.
+- **Conclusiones (Fase g):** en `notebooks/04_evaluacion_conclusiones.ipynb` §4 (qué funcionó, qué no, limitaciones y mejoras).
+
+## 9. Extra Kaggle · Resultados
+
+**Scripts:** `src/predecir_test.py` y `src/analisis_kaggle.py` · **Submission:** `results/submissions/submission.csv` · **Informe:** `docs/Informe_Kaggle_Resultados.docx/.pdf`.
+
+- **Resultado en Kaggle:** submission aceptada (estado **Complete**) con **score público 0,80149** de accuracy (22/12/2026), coherente con la validación interna (0,8171; IC 95 % 0,798–0,833) y la CV (0,811 ± 0,003).
+- Carga el **Pipeline completo entrenado** (`p3_modelo_final.joblib`, entrenado solo con `train_split`; no se reentrena ni se usa `test.csv` para ajustar nada) y predice `data/raw/test.csv` con umbral 0,5.
+- Comprueba columnas, 4.277 filas, `PassengerId` únicos y que la submission tenga exactamente los mismos IDs y orden que `data/raw/sample_submission.csv`.
+- Predicciones: **2.167 `True` (50,67 %)** y **2.110 `False` (49,33 %)**, coherente con el ~50 % de `Transported` en entrenamiento.
+- Reproducir: `python src/predecir_test.py` (genera la submission) y `python src/analisis_kaggle.py` (genera figuras `19–20` y tablas `p5_*`).
+
+**Cómo enviarla a Kaggle** (haber aceptado antes las reglas de la competición):
+
+- **Web:** [Spaceship Titanic](https://www.kaggle.com/competitions/spaceship-titanic) → pestaña *Submit Predictions* → subir `results/submissions/submission.csv`.
+- **API:** `pip install kaggle`, guardar el token en `%USERPROFILE%\.kaggle\kaggle.json` y ejecutar:
+
+  ```powershell
+  kaggle competitions submit -c spaceship-titanic -f results/submissions/submission.csv -m "HistGradientBoosting optimizado (train_split)"
+  ```
+
+## 10. Siguientes pasos
+
+1. **Equipo:** completar los nombres reales del equipo en el README y en los informes Word, unir las partes del informe técnico y exportarlo a PDF (8–12 páginas, sin código, con enlace al repositorio).
+2. **Informe técnico:** `docs/Informe_Tecnico_Parte_Persona1.docx` cubre las Fases a y b (Persona 1); `docs/Informe_Kaggle_Resultados.docx` recoge el extra de Kaggle y el score 0,80149.
+3. **Opcional (mejoras):** reentrenar con `train + val` antes de generar una submission candidata, explorar clustering/PCA sobre gastos (no supervisado) y variables de grupo por `PassengerId`.
 
 ---
 
