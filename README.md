@@ -1,20 +1,20 @@
-# ML Challenge — Spaceship Titanic · Fases a, b y c
+# ML Challenge — Spaceship Titanic · Fases a a g
 
 **Actividad:** ML Challenge en equipo (VAL_PGIA02_UA2_AA01) · **Máster en Inteligencia Artificial**  
 **Challenge:** [Spaceship Titanic (Kaggle)](https://www.kaggle.com/competitions/spaceship-titanic)
 
-Carpeta **`Proyecto/` autocontenida** con las entregas de la **Persona 1** (Fases **a y b**, README y estructura) y la **Persona 2** (Fase **c**, preprocesamiento). Incluye datos, notebook, documentación, resultados y dependencias para compartirla y ejecutarla directamente.
+Repositorio autocontenido con el trabajo del equipo: **Persona 1** (Fases **a y b**, README y estructura), **Persona 2** (Fase **c**, preprocesamiento), **Santiago Laverde** (Persona 3, Fases **d y e**, modelos e hiperparámetros) y **Persona 4** (Fases **f y g**, evaluación y conclusiones). Incluye datos, notebooks, documentación, resultados, el modelo final entrenado y dependencias para ejecutarlo directamente.
 
 ## 1. Reparto del equipo
 
 | Persona | Responsabilidad | Estado |
 |---|---|---|
-| 1 | Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
-| 2 | Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
-| 3 | Fases **d y e**: modelos, comparativa e hiperparámetros | Pendiente |
-| 4 | Fases **f y g**: evaluación, errores, gráficos y conclusiones | Pendiente |
+| 1 Pablo | Fases **a y b**: definición del problema y EDA · README y estructura | **Completada** |
+| 2 Yhania Lee| Fase **c**: preprocesamiento con pipeline reproducible | **Completada** |
+| 3 Santiago Laverde | Fases **d y e**: modelos, comparativa e hiperparámetros | **Completada** |
+| 4 Angélica Grajales | Fases **f y g**: evaluación, errores, gráficos y conclusiones | **Completada** |
 
-> Completar los nombres reales del equipo en el README final y en la sección 7 del informe.
+> Completar los nombres reales del resto del equipo en este README y en la sección de reparto de tareas del informe.
 
 ## 2. Datos y problema
 
@@ -27,7 +27,7 @@ Carpeta **`Proyecto/` autocontenida** con las entregas de la **Persona 1** (Fase
 ## 3. Estructura de la carpeta
 
 ```
-Proyecto/
+project/
 ├── README.md
 ├── requirements.txt                  # dependencias para reproducir
 ├── data/
@@ -40,10 +40,13 @@ Proyecto/
 │   └── preprocessing.py              # Fase c: pipeline reutilizable (lo importa la Persona 3)
 ├── notebooks/
 │   ├── 01_problema_y_eda.ipynb       # Fases a y b: notebook ejecutado (47 celdas)
-│   └── 02_preprocesamiento.ipynb     # Fase c: limpieza, pipeline y verificaciones
+│   ├── 02_preprocesamiento.ipynb     # Fase c: limpieza, pipeline y verificaciones
+│   ├── 03_modelos_optimizacion.ipynb # Fases d y e: comparativa de modelos, hiperparámetros, modelo final
+│   └── 04_evaluacion_conclusiones.ipynb  # Fases f y g: evaluación en validación, errores, conclusiones
 └── results/
-    ├── figures/                      # 7 figuras (Fase b) + 4 figuras 08–11 (Fase c)
-    └── tables/                       # 11 tablas (Fase b) + 6 tablas p2_* (Fase c)
+    ├── figures/                      # 01–07 (Fase b), 08–11 (Fase c), 12–14 (Fases d y e), 15–18 (Fases f y g)
+    ├── models/                       # p3_modelo_final.joblib (Pipeline completo entrenado)
+    └── tables/                       # tablas de las Fases b, c (p2_*), d y e (p3_*), f y g (p4_*)
 ```
 
 **Figuras**
@@ -58,19 +61,27 @@ Proyecto/
 | `06_numericas_vs_target.png` | Tramos de edad y media de `log1p(gasto)` por categoría y clase. |
 | `07_correlaciones_spearman.png` | Matriz de correlación de Spearman. |
 
-**Tablas** (`results/tables/`): `resumen_columnas.csv`, `target_distribucion.csv`, `nulos_por_columna.csv`, `nulos_categoricas_vs_target.csv`, `numericas_resumen.csv`, `cardinalidad_variables.csv`, `tasa_target_categoricas.csv`, `numericas_por_target.csv`, `correlaciones_spearman_target.csv`, `pearson_vs_spearman_gastos.csv` y `handoff_fase_c.csv`.
+| `08_…` a `11_…` | Fase c: división estratificada, efecto de `log1p`, nulos antes y después, CV de modelos base. |
+| `12_comparativa_modelos_base.png` | Fase d: acierto en validación cruzada de 9 modelos y sobreajuste (entrenamiento frente a validación). |
+| `13_optimizacion_hiperparametros.png` | Fase e: acierto antes y después de optimizar los cuatro finalistas. |
+| `14_curva_aprendizaje.png` | Fase e: curva de aprendizaje del modelo final. |
+| `15_…` a `18_…` | Fases f y g: evaluación en validación, calibración, errores por segmento e importancia de variables. |
+
+**Tablas** (`results/tables/`): `resumen_columnas.csv`, `target_distribucion.csv`, `nulos_por_columna.csv`, `nulos_categoricas_vs_target.csv`, `numericas_resumen.csv`, `cardinalidad_variables.csv`, `tasa_target_categoricas.csv`, `numericas_por_target.csv`, `correlaciones_spearman_target.csv`, `pearson_vs_spearman_gastos.csv` y `handoff_fase_c.csv` (Fases a y b); `p2_*` (Fase c); `p3_*` (Fases d y e: `p3_comparativa_base`, `p3_optimizacion`, `p3_predicciones_cv` y `p3_handoff_fase_f`); `p4_*` (Fases f y g).
 
 ## 4. Cómo reproducir
 
-1. Instalar dependencias desde `Proyecto/`: `pip install -r requirements.txt` (pandas, numpy, matplotlib, scikit-learn, jupyterlab).
-2. Abrir `notebooks/01_problema_y_eda.ipynb` y ejecutar todas las celdas, o desde `Proyecto/`:
+1. Desde la raíz del repositorio, instalar dependencias: `pip install -r requirements.txt` (pandas, numpy, matplotlib, scipy, scikit-learn, jupyterlab). El modelo guardado en `results/models/` se entrenó con scikit-learn 1.9.1 y Python 3.11 o superior; con otra versión puede dar avisos al cargarlo.
+2. Abrir `notebooks/01_problema_y_eda.ipynb` y ejecutar todas las celdas, o desde la raíz:
 
    ```powershell
    jupyter nbconvert --to notebook --execute --inplace notebooks/01_problema_y_eda.ipynb
    ```
 
 3. Para la Fase c, ejecutar también `notebooks/02_preprocesamiento.ipynb` (regenera `data/processed/`, tablas `p2_*` y figuras `08–11`; tarda ~10 s).
-4. Los notebooks fijan `SEED = 42`, localiza `train.csv` en `data/raw/` dentro de `Proyecto/` (funciona ejecutando desde `Proyecto/` o desde `Proyecto/notebooks/`) y regenera figuras y tablas en `results/`.
+4. Para las Fases d y e, ejecutar `notebooks/03_modelos_optimizacion.ipynb` (tarda unos 5 a 10 minutos en un equipo de 2 núcleos, por las búsquedas de hiperparámetros). Regenera las tablas `p3_*`, las figuras 12 a 14 y el modelo `results/models/p3_modelo_final.joblib`.
+5. Para las Fases f y g, ejecutar `notebooks/04_evaluacion_conclusiones.ipynb` (menos de un minuto). **Carga el modelo guardado por el notebook 03**, así que 03 debe ejecutarse antes si se quiere regenerar todo. Regenera las tablas `p4_*` y las figuras 15 a 18.
+6. Orden completo: `01 → 02 → 03 → 04`. Los notebooks fijan `SEED = 42`, localizan los datos en `data/raw/` (funciona ejecutando desde la raíz o desde `notebooks/`) y regeneran figuras y tablas en `results/`.
 
 ## 5. Resultados clave del EDA
 
@@ -111,12 +122,34 @@ X_train, X_val, y_train, y_val = cargar_y_dividir()
 pre = construir_preprocesador(escalar=True)   # True: lineales/SVM/KNN · False: árboles/boosting
 ```
 
-## 8. Siguientes pasos
+## 8. Fases d y e · Modelos e hiperparámetros (Santiago Laverde, Persona 3)
 
-1. ~~**Persona 2:** pipeline de la Fase c~~ (completada).
-2. **Persona 3:** comparar modelos lineales regularizados con árboles/boosting y ajustar hiperparámetros con CV estratificada.
-3. **Persona 4:** evaluar con *accuracy* + matriz de confusión/F1/ROC-AUC y revisar los errores del modelo (niños, nulos imputados, etc.).
-4. **Equipo:** continuar el trabajo dentro de esta carpeta `Proyecto/`, completar nombres y redactar el informe en PDF (8–12 páginas, sin código).
+**Notebook:** `notebooks/03_modelos_optimizacion.ipynb` · **Traspaso:** `results/tables/p3_handoff_fase_f.csv`.
+
+- **Comparativa base:** 9 modelos de familias distintas (referencia, regresión logística, KNN, SVM RBF, árbol, random forest, extra trees, gradient boosting, HistGradientBoosting) con CV estratificada de 5 *folds* solo sobre `train_split`. Cuatro quedan casi empatados arriba (≈ 0,80–0,81 de *accuracy*); random forest y extra trees memorizan el entrenamiento (1,00).
+- **Optimización:** búsqueda aleatoria (20 combinaciones por modelo) sobre los cuatro finalistas con los mismos *folds*, con rangos que limitan la complejidad. Las mejoras son pequeñas (+0,2 a +0,5 puntos, dentro del ruido entre *folds*).
+- **Modelo final:** HistGradientBoosting optimizado, elegido solo por CV (0,811 ± 0,003; ROC-AUC 0,898). `val_split` no se usó. Guardado como `Pipeline` completo en `results/models/p3_modelo_final.joblib`, junto con las predicciones fuera de pliegue (`p3_predicciones_cv.csv`).
+
+```python
+import joblib
+modelo = joblib.load("results/models/p3_modelo_final.joblib")   # recibe las columnas originales
+```
+
+## 9. Fases f y g · Evaluación y conclusiones (Persona 4)
+
+**Notebook:** `notebooks/04_evaluacion_conclusiones.ipynb` · **Tablas:** `results/tables/p4_*.csv`.
+
+- **Evaluación única en `val_split`:** *accuracy* 0,817 (IC 95 % 0,798–0,833), frente a 0,811 en CV; ROC-AUC 0,908. Sin señales de sobreajuste.
+- **Errores:** se concentran donde las clases están mezcladas (origen `Earth`, deck `G`, destino `PSO J318.5-22`, niños, filas con nulos). Las probabilidades están calibradas.
+- **Variables:** `CryoSleep` es la más importante, seguida de los gastos y la cabina.
+- **Conclusiones, limitaciones y mejoras:** ver la sección 4 del notebook.
+
+## 10. Siguientes pasos y extras
+
+1. **Variables de grupo** a partir de `PassengerId` (tamaño del grupo, viaja solo) y gasto total, que aportan información nueva.
+2. **Combinar aprendizaje supervisado y no supervisado** (clustering sobre los gastos como variable extra) y apilar modelos.
+3. **Extra de Kaggle (opcional):** reentrenar con `train` completo y enviar predicciones de `test.csv`.
+4. **Equipo:** completar los nombres, revisar la decisión sobre los datos de Kaggle en el repositorio público y entregar el informe en PDF (8–12 páginas, sin código).
 
 ---
 
